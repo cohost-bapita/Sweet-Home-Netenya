@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BMC, כיוון B: הבנקים מתחרים (מוקאפ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0A1430;--deep:#060C1F;--cyan:#6FE3FF;--gold:#FFC56B;--text:#EAF2FF;--dim:#8EA3C8;--line:rgba(142,163,200,.18)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--deep)}
+body{margin:0;font:400 17px/1.6 Heebo,system-ui,sans-serif;color:var(--text);background:var(--deep);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.mock{position:relative;z-index:5;background:#000;color:#9fb0cc;font-size:13px;text-align:center;padding:6px}.mock a{color:#fff}
+.nav{position:absolute;inset-inline:0;top:31px;z-index:4}
+.nav .wrap{display:flex;align-items:center;height:78px;gap:30px}
+.logo{font:900 26px Heebo;letter-spacing:1px;text-decoration:none}
+.logo small{display:block;font:400 12px Heebo;letter-spacing:0;color:var(--dim)}
+.nav nav{display:flex;gap:26px;margin-inline-start:auto;font-size:15px;color:var(--dim)}
+.nav nav a{text-decoration:none}.nav nav a:hover{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:12px 24px;font:500 16px Heebo;text-decoration:none;cursor:pointer;border:0;position:relative;overflow:hidden}
+.pill.gold{background:var(--gold);color:#1A1405}
+.pill.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(120%);animation:sheen 3.6s ease-in-out infinite}
+@keyframes sheen{0%,60%{transform:translateX(120%)}100%{transform:translateX(-120%)}}
+.pill.line{background:rgba(255,255,255,.04);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.pill.line:hover{box-shadow:inset 0 0 0 1px var(--cyan)}
+@media (max-width:900px){.nav nav{display:none}.nav .pill{margin-inline-start:auto;padding:9px 16px}}
+.hero{position:relative;min-height:100vh;min-height:100svh;background:radial-gradient(1200px 700px at 30% 55%,#16295C 0,var(--night) 45%,var(--deep) 100%);overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;align-items:center;pointer-events:none}
+.hero-copy{max-width:600px;pointer-events:auto;padding-top:60px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--cyan);margin-bottom:18px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(111,227,255,.7)}70%{box-shadow:0 0 0 12px rgba(111,227,255,0)}100%{box-shadow:0 0 0 0 rgba(111,227,255,0)}}
+.hero h1{font:900 clamp(48px,7.4vw,104px)/.98 Heebo;letter-spacing:-2px;margin:0}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(2deg);filter:blur(8px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .g{background:linear-gradient(90deg,var(--gold),#fff 50%,var(--cyan),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:300% 100%;animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards,shift 8s linear infinite}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+@keyframes shift{to{background-position:-300% 0}}
+.hero p{font:300 21px/1.55 Heebo;color:#C3D2EE;margin:26px 0 34px;max-width:30em;opacity:0;animation:rise 1s .7s forwards}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:rise 1s .9s forwards}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--dim);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint span{width:22px;height:36px;border:1.5px solid var(--dim);border-radius:12px;position:relative}
+.scroll-hint span::after{content:"";position:absolute;top:7px;left:50%;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--cyan);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+@media (max-width:900px){.hero .wrap{align-items:flex-start}.hero-copy{padding-top:130px}.hero p{font-size:18px}}
+section.fold{position:relative;padding:120px 0}
+.eyebrow{color:var(--cyan);font-size:15px;margin:0 0 10px}
+h2{font:900 clamp(36px,5vw,68px)/1.02 Heebo;letter-spacing:-1.5px;margin:0 0 16px}
+.lede{color:var(--dim);font:300 20px/1.6 Heebo;max-width:34em;margin:0}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.race-sec{background:linear-gradient(180deg,var(--deep),var(--night) 60%,var(--deep));height:300vh;padding:0!important}
+.race-pin{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:40px 0}
+.race-grid h2{font-size:clamp(34px,3.8vw,54px)}
+.race-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.rounds{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:4px}
+.rounds li{cursor:pointer;display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;color:var(--dim);transition:all .4s}
+.rounds li b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-weight:500;font-size:14px;transition:all .4s;flex:none}
+.rounds li:hover{color:#fff;background:rgba(255,255,255,.04)}
+.rounds li.on{background:rgba(111,227,255,.07);color:#fff}
+.rounds li.on b{background:var(--cyan);color:var(--deep);border-color:var(--cyan);box-shadow:0 0 24px rgba(111,227,255,.6)}
+.rounds li.done b{background:rgba(111,227,255,.2);color:#fff}
+.board{position:relative;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:24px;padding:28px 28px 22px;backdrop-filter:blur(10px)}
+.board-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:14px;color:var(--dim)}
+.board-head button{background:none;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer}
+.lanes{position:relative;height:372px}
+.lane{position:absolute;inset-inline:0;height:52px;display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;transition:top .8s cubic-bezier(.65,0,.35,1)}
+.lane .nm{font-size:15px;color:#C3D2EE}
+.lane .track{height:34px;border-radius:10px;background:rgba(255,255,255,.04);position:relative;overflow:hidden}
+.lane .bar{position:absolute;inset-block:0;inset-inline-start:0;border-radius:10px;background:linear-gradient(270deg,#2A4D9A,#4C8DFF);transition:width .8s cubic-bezier(.65,0,.35,1),box-shadow .6s;overflow:hidden}
+.lane .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:flow 2.4s linear infinite}
+@keyframes flow{from{background-position:-60% 0}to{background-position:160% 0}}
+.lane.win .bar{background:linear-gradient(270deg,#C8892B,var(--gold));box-shadow:0 0 30px rgba(255,197,107,.55)}
+.lane.win .nm{color:var(--gold);font-weight:700}
+.lane .badge{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%) scale(.6);opacity:0;font-size:13px;color:var(--gold);transition:all .5s}
+.lane.win .badge{opacity:1;transform:translateY(-50%) scale(1)}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:10px;padding-inline-start:124px}
+@media (max-width:900px){.race-sec{height:auto;padding:90px 0!important}.race-pin{position:static;min-height:0;padding:0}.race-grid{grid-template-columns:1fr;gap:36px}.lane{grid-template-columns:84px 1fr}.axis{padding-inline-start:98px}.board{padding:20px 16px}}
+.mix-sec{background:radial-gradient(900px 500px at 70% 40%,#13265A,var(--deep) 70%)}
+.mix-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.flowbox{position:relative;border-radius:28px;border:1px solid var(--line);background:rgba(6,12,31,.6);overflow:hidden}
+#flow{display:block;width:100%;height:440px}
+.ctrl{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.ctrl label{background:var(--deep);padding:16px 18px;display:grid;gap:8px;font-size:14px;color:var(--dim)}
+.ctrl label b{color:#fff;font-weight:500;display:flex;justify-content:space-between}
+.ctrl label b span{font-variant-numeric:tabular-nums}
+.ctrl input{width:100%;accent-color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:15px;color:#C3D2EE;background:rgba(255,255,255,.03)}
+.chip b{color:#fff;font-variant-numeric:tabular-nums;margin-inline-start:6px}
+.chip.warn{border-color:#FF7A9A;color:#FFC2D0}
+.note{font-size:13px;color:var(--dim);margin-top:14px}
+@media (max-width:900px){.mix-head{grid-template-columns:1fr}.ctrl{grid-template-columns:1fr 1fr}.ctrl label:last-child{grid-column:1/-1}#flow{height:340px}}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums div{padding:38px 10px;text-align:center;border-inline-start:1px solid var(--line)}
+.nums div:first-child{border-inline-start:0}
+.nums b{display:block;font:900 clamp(44px,6vw,84px)/1 Heebo;letter-spacing:-2px;background:linear-gradient(180deg,#fff,#8EA3C8);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.nums span{color:var(--dim);font-size:15px}
+.final{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:60px 0 120px}
+.final h3{font:700 32px/1.2 Heebo;margin:0}
+@media (max-width:760px){.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(3){border-inline-start:0}.nums div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .w,.hero p,.hero .ctas,.reveal{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div class="mock">מוקאפ לבחירה, כיוון B: "הבנקים מתחרים". לא אתר חי. <a href="index.html">לכל הכיוונים</a></div>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#">BMC<small>יועצי משכנתאות מאז 2010</small></a>
+  <nav><a href="#race">המשא ומתן</a><a href="#mix">התמהיל</a><a href="#nums">במספרים</a></nav>
+  <a class="pill line" href="#final">בדיקה ללא עלות</a>
+</div></header>
+
+<section class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="kicker"><i></i>כל הבנקים, שולחן אחד</div>
+      <h1><span class="w" style="animation-delay:.05s">הבנקים</span> <span class="w" style="animation-delay:.15s">מתחרים.</span><br><span class="w g" style="animation-delay:.3s">אתם</span> <span class="w g" style="animation-delay:.4s">בוחרים.</span></h1>
+      <p>מגישים את התיק שלכם ל־4 עד 6 בנקים במקביל, ומשתמשים בכל הצעה כדי לשפר את הבאה. הבדיקה הראשונה ללא עלות, ומשלמים רק אחרי אישור עקרוני.</p>
+      <div class="ctas"><a class="pill gold" href="#final">קבעו בדיקה ללא עלות</a><a class="pill line" href="#race">ראו איך זה עובד</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span></span>גללו</div>
+</section>
+
+<section class="fold race-sec" id="race">
+  <div class="race-pin"><div class="wrap race-grid">
+    <div class="reveal">
+      <p class="eyebrow">המשא ומתן</p>
+      <h2>ההצעה הראשונה של הבנק היא רק נקודת פתיחה.</h2>
+      <p class="lede">אנחנו לא מבקשים מהבנק. אנחנו מנהלים איתו משא ומתן, מסלול אחרי מסלול, עד ההצעה הסופית.</p>
+      <ol class="rounds" id="rounds">
+        <li tabindex="0" role="button"><b>1</b>מגישים לכמה בנקים במקביל</li>
+        <li tabindex="0" role="button"><b>2</b>משווים את ההצעות הראשונות</li>
+        <li tabindex="0" role="button"><b>3</b>משא ומתן על כל מסלול בנפרד</li>
+        <li tabindex="0" role="button"><b>4</b>ההצעה הסופית, לבחירתכם</li>
+      </ol>
+    </div>
+    <div class="board reveal">
+      <div class="board-head"><span id="roundLbl">סבב 1 מתוך 4</span><button id="replay" type="button">הפעילו שוב</button></div>
+      <div class="lanes" id="lanes"></div>
+      <div class="axis"><span>עלות כוללת נמוכה</span><span>עלות כוללת גבוהה</span></div>
+      <p class="note">המחשה של התהליך, לא נתונים של בנקים.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="fold mix-sec" id="mix">
+  <div class="wrap">
+    <div class="mix-head reveal">
+      <div><p class="eyebrow">התמהיל</p><h2>משכנתא אחת. חמישה מסלולים.</h2></div>
+      <p class="lede">כל חלק מתנהג אחרת כשהריבית או המדד זזים. הזיזו את החלוקה וראו לאן הכסף שלכם זורם.</p>
+    </div>
+    <div class="flowbox reveal">
+      <canvas id="flow" aria-label="זרימת המשכנתא בין חמשת המסלולים"></canvas>
+      <div class="ctrl" id="ctrl"></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="note">המחשה של התנהגות המסלולים בלבד, לא המלצה ולא הצעה. התמהיל שלכם נבנה בפגישה.</p>
+  </div>
+</section>
+
+<section id="nums">
+  <div class="wrap">
+    <div class="nums reveal">
+      <div><b data-to="16">0</b><span>שנים מול הבנקים</span></div>
+      <div><b data-to="500" data-suf="+">0</b><span>משכנתאות בשנה</span></div>
+      <div><b data-to="6" data-from="4" data-pre="4–">4–4</b><span>בנקים על כל תיק</span></div>
+      <div><b data-to="98" data-suf="%">0</b><span>קיבלו מימון, לפי נתוני BMC</span></div>
+    </div>
+    <div class="final" id="final"><h3>רוצים לראות מה הבנקים יציעו לכם?</h3><a class="pill gold" href="#">קבעו בדיקה ללא עלות</a></div>
+  </div>
+</section>
+
+<script>
+(function(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=Math.min(window.devicePixelRatio||1,2);
+function fit(c){const r=c.getBoundingClientRect();c.width=r.width*DPR;c.height=r.height*DPR;const x=c.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);return {x,w:r.width,h:r.height}}
+
+/* hero network */
+const net=document.getElementById('net');let N=fit(net);
+const flow=document.getElementById('flow');let F=fit(flow);
+addEventListener('resize',()=>{N=fit(net);F=fit(flow)});
+const BANKS=['הפועלים','לאומי','מזרחי טפחות','דיסקונט','הבינלאומי','ירושלים','מרכנתיל','אוצר החייל','יהב','כלל','הראל'];
+const nodes=BANKS.map((n,i)=>({n,ring:i%3,a:i/BANKS.length*Math.PI*2+(i%3)*.7}));
+let pulses=[],ripples=[],mx=0,my=0,tx=0,ty=0,last=performance.now(),spawn=0;
+addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)});
+function geo(){const m=N.w<900;return {cx:m?N.w*.5:N.w*.3,cy:m?N.h*.76:N.h*.54,R:m?Math.min(N.w*.62,330):Math.min(N.w*.3,440)}}
+function pos(nd,g){const rx=g.R*(.55+nd.ring*.24),ry=rx*(.34+my*.25);return {x:g.cx+Math.cos(nd.a)*rx+mx*40*(nd.ring+1),y:g.cy+Math.sin(nd.a)*ry+my*20,z:Math.sin(nd.a)}}
+function drawNet(t){
+  const dt=Math.min(50,t-last);last=t;const {x,w,h}=N;const g=geo();
+  mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+  x.clearRect(0,0,w,h);
+  for(let r=0;r<3;r++){const rx=g.R*(.55+r*.24),ry=rx*(.34+my*.25);x.beginPath();x.ellipse(g.cx+mx*40*(r+1),g.cy+my*20,rx,ry,0,0,Math.PI*2);x.strokeStyle='rgba(111,227,255,'+(.11-r*.025)+')';x.lineWidth=1;x.stroke()}
+  nodes.forEach(n=>{n.a+=dt*.00009*(1+n.ring*.35)*(reduce?0:1);n.p=pos(n,g)});
+  const sorted=[...nodes].sort((a,b)=>a.p.z-b.p.z);
+  sorted.forEach(n=>{const d=(n.p.z+1)/2;x.beginPath();x.moveTo(n.p.x,n.p.y);x.lineTo(g.cx,g.cy);x.strokeStyle='rgba(142,163,200,'+(.04+d*.10)+')';x.stroke()});
+  spawn+=dt;if(!reduce&&spawn>420){spawn=0;pulses.push({n:nodes[(Math.random()*nodes.length)|0],t:0,c:Math.random()<.25?'255,197,107':'111,227,255'})}
+  pulses=pulses.filter(p=>{p.t+=dt/1500;if(p.t>=1){ripples.push({r:0,a:.8,c:p.c});return false}
+    const s=p.n.p,ex=g.cx,ey=g.cy,qx=(s.x+ex)/2+(s.y-ey)*.25,qy=(s.y+ey)/2-(s.x-ex)*.25;
+    for(let k=0;k<8;k++){const tt=Math.max(0,p.t-k*.018),u=1-tt;const px=u*u*s.x+2*u*tt*qx+tt*tt*ex,py=u*u*s.y+2*u*tt*qy+tt*tt*ey;
+      x.beginPath();x.arc(px,py,(3.2-k*.33),0,Math.PI*2);x.fillStyle='rgba('+p.c+','+(.9-k*.11)+')';x.fill()}
+    return true});
+  x.direction='rtl';x.textAlign='center';
+  sorted.forEach(n=>{const d=(n.p.z+1)/2,s=.65+d*.55;
+    const gr=x.createRadialGradient(n.p.x,n.p.y,0,n.p.x,n.p.y,18*s);gr.addColorStop(0,'rgba(111,227,255,'+(.35*d+.1)+')');gr.addColorStop(1,'rgba(111,227,255,0)');x.fillStyle=gr;x.beginPath();x.arc(n.p.x,n.p.y,18*s,0,Math.PI*2);x.fill();
+    x.beginPath();x.arc(n.p.x,n.p.y,4.5*s,0,Math.PI*2);x.fillStyle='rgba(234,242,255,'+(.45+d*.55)+')';x.fill();
+    x.font='400 '+Math.round(11+d*4)+'px Heebo';x.fillStyle='rgba(195,210,238,'+(.35+d*.6)+')';x.fillText(n.n,n.p.x,n.p.y-12*s-4)});
+  ripples=ripples.filter(r=>{r.r+=dt*.06;r.a-=dt*.0016;if(r.a<=0)return false;x.beginPath();x.arc(g.cx,g.cy,30+r.r,0,Math.PI*2);x.strokeStyle='rgba('+r.c+','+r.a+')';x.lineWidth=1.5;x.stroke();return true});
+  const cg=x.createRadialGradient(g.cx,g.cy,0,g.cx,g.cy,90);cg.addColorStop(0,'rgba(255,197,107,.55)');cg.addColorStop(.4,'rgba(255,197,107,.12)');cg.addColorStop(1,'rgba(255,197,107,0)');x.fillStyle=cg;x.beginPath();x.arc(g.cx,g.cy,90,0,Math.PI*2);x.fill();
+  x.beginPath();x.arc(g.cx,g.cy,30,0,Math.PI*2);x.fillStyle='#FFC56B';x.fill();
+  x.font='700 16px Heebo';x.fillStyle='#1A1405';x.textBaseline='middle';x.fillText('אתם',g.cx,g.cy+1);x.textBaseline='alphabetic';
+  if(!reduce)requestAnimationFrame(drawNet);
+}
+document.fonts.ready.then(()=>requestAnimationFrame(drawNet));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* race: follows scroll on desktop (pinned), taps on any round, autoplay on phone */
+const RB=['לאומי','הפועלים','מזרחי טפחות','דיסקונט','הבינלאומי','מרכנתיל'];
+const lanesEl=document.getElementById('lanes'),roundsEl=[...document.querySelectorAll('#rounds li')],roundLbl=document.getElementById('roundLbl');
+const raceSec=document.getElementById('race'),racePin=raceSec.querySelector('.race-pin');
+const lanes=RB.map(n=>{const d=document.createElement('div');d.className='lane';d.innerHTML='<div class="nm">'+n+'</div><div class="track"><div class="bar"></div><span class="badge">ההצעה שנבחרה</span></div>';lanesEl.appendChild(d);return {n,el:d,bar:d.querySelector('.bar'),v:.9}});
+let vals=[],shownR=-1,auto=null,winT=null;
+function gen(){let cur=RB.map(()=>.78+Math.random()*.2);vals=[];for(let r=0;r<4;r++){if(r>0)cur=cur.map(v=>v*(.84+Math.random()*.12));vals.push(cur.slice())}}
+function layout(){[...lanes].sort((a,b)=>a.v-b.v).forEach((l,i)=>l.el.style.top=(i*62)+'px');lanes.forEach(l=>l.bar.style.width=(l.v*100)+'%')}
+function show(r,force){
+  if(r===shownR&&!force)return;shownR=r;clearTimeout(winT);
+  lanes.forEach((l,i)=>{l.v=vals[r][i];l.el.classList.remove('win')});
+  roundsEl.forEach((li,i)=>{li.classList.toggle('on',i===r);li.classList.toggle('done',i<r)});
+  roundLbl.textContent='סבב '+(r+1)+' מתוך 4';layout();
+  if(r===3){let b=0;vals[3].forEach((v,i)=>{if(v<vals[3][b])b=i});winT=setTimeout(()=>lanes[b].el.classList.add('win'),reduce?0:650)}
+}
+const pinned=()=>getComputedStyle(racePin).position==='sticky';
+function raceScroll(){if(!pinned())return;const r=raceSec.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));show(Math.min(3,Math.floor(p*4)))}
+function goRound(i){
+  clearInterval(auto);
+  if(pinned()){const top=raceSec.getBoundingClientRect().top+scrollY;scrollTo({top:top+(i+.5)/4*(raceSec.offsetHeight-innerHeight),behavior:reduce?'auto':'smooth'})}
+  else{show(i);document.querySelector('.board').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}
+}
+function autoplay(){clearInterval(auto);let r=0;show(0,true);auto=setInterval(()=>{r++;if(r>3){clearInterval(auto);return}show(r)},reduce?10:1500)}
+roundsEl.forEach((li,i)=>{li.onclick=()=>goRound(i);li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goRound(i)}}});
+document.getElementById('replay').onclick=()=>{gen();if(pinned())goRound(0);else autoplay()};
+gen();show(0);
+addEventListener('scroll',raceScroll,{passive:true});
+const rio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!pinned()){autoplay();rio.disconnect()}},{threshold:.4});rio.observe(lanesEl);
+
+/* mix flow */
+const T=[{n:'פריים',c:'#4C8DFF',v:34},{n:'קל״צ',c:'#FFC56B',v:33},{n:'ק״צ',c:'#6FE3FF',v:0,cpi:1},{n:'משתנה לא צמודה',sn:'מ״ל',c:'#7CF2B0',v:33},{n:'משתנה צמודה',sn:'מ״צ',c:'#FF7A9A',v:0,cpi:1}];
+const ctrl=document.getElementById('ctrl');
+T.forEach((t,i)=>{t.cur=0;const l=document.createElement('label');l.innerHTML='<b><span style="color:'+t.c+'">'+t.n+'</span><span id="pv'+i+'"></span></b><input type="range" min="0" max="100" value="'+t.v+'" aria-label="'+t.n+'">';l.querySelector('input').oninput=e=>{t.v=+e.target.value;shares()};ctrl.appendChild(l)});
+let parts=[];
+function shares(){const s=T.reduce((a,t)=>a+t.v,0)||1;T.forEach((t,i)=>{t.target=t.v/s;document.getElementById('pv'+i).textContent=Math.round(t.target*100)+'%'});chips()}
+function chips(){const g=k=>T[k].target*100;const items=[['מגיב מיד לריבית בנק ישראל',g(0)],['החוב גדל עם האינפלציה',g(2)+g(4)],['מתעדכן כל כמה שנים',g(3)+g(4)],['אותו החזר עד הסוף',g(1)]];
+  let h=items.map(([a,b])=>'<span class="chip">'+a+'<b>'+Math.round(b)+'%</b></span>').join('');if(g(0)>66.7)h+='<span class="chip warn">פריים יכול להיות עד שני שלישים מהמשכנתא</span>';document.getElementById('chips').innerHTML=h}
+shares();
+function drawFlow(){
+  const {x,w,h}=F;x.clearRect(0,0,w,h);const m=w<700;
+  T.forEach(t=>t.cur+=(t.target-t.cur)*.08);
+  const sx=w*(m?.84:.80),ex=w*(m?.36:.24),H=h*.66,top=(h-H)/2,gap=m?10:16,tot=H-gap*4,src=H-gap*4,stop=top+gap*2;
+  const sg=x.createLinearGradient(sx,0,w,0);sg.addColorStop(0,'rgba(255,255,255,.22)');sg.addColorStop(1,'rgba(255,255,255,.03)');
+  x.fillStyle=sg;x.fillRect(sx,stop,w-sx-14,src);
+  x.direction='rtl';x.textAlign='right';x.font='500 '+(m?13:16)+'px Heebo';x.fillStyle='#EAF2FF';x.fillText('המשכנתא שלכם',w-14,stop-12);
+  let sy=stop,ty=top;
+  T.forEach(t=>{
+    const sh=src*t.cur,th=tot*t.cur;
+    if(sh>.5){
+      const g=x.createLinearGradient(sx,0,ex,0);g.addColorStop(0,t.c+'30');g.addColorStop(1,t.c+'B0');
+      x.beginPath();x.moveTo(sx,sy);x.bezierCurveTo((sx+ex)/2,sy,(sx+ex)/2,ty,ex,ty);x.lineTo(ex,ty+th);x.bezierCurveTo((sx+ex)/2,ty+th,(sx+ex)/2,sy+sh,sx,sy+sh);x.closePath();x.fillStyle=g;x.fill();
+      if(t.cpi){x.save();x.clip();x.strokeStyle='rgba(255,255,255,.10)';for(let k=-h;k<w;k+=9){x.beginPath();x.moveTo(k,0);x.lineTo(k+h,h);x.stroke()}x.restore()}
+      x.fillStyle=t.c;x.fillRect(ex-6,ty,6,th);
+    }
+    t.geo={sy,sh,ty,th};
+    const mid=ty+th/2+5;
+    x.textAlign='right';x.fillStyle=t.cur>.01?'#EAF2FF':'rgba(142,163,200,.45)';x.font='500 '+(m?12:15)+'px Heebo';x.fillText(m&&t.sn?t.sn:t.n,ex-16,mid);
+    x.textAlign='left';x.font='700 '+(m?12:15)+'px Heebo';x.fillStyle=t.c;x.fillText(Math.round(t.cur*100)+'%',8,mid);
+    sy+=sh;ty+=th+gap;
+  });
+  if(!reduce){for(let k=0;k<3;k++){const r=Math.random();let acc=0,idx=0;for(let i=0;i<T.length;i++){acc+=T[i].cur;if(r<=acc){idx=i;break}}if(T[idx].cur>.01)parts.push({i:idx,t:0,o:.1+Math.random()*.8,s:.004+Math.random()*.004})}}
+  parts=parts.filter(p=>{p.t+=p.s;if(p.t>1)return false;const gg=T[p.i].geo;const u=p.t,e=u*u*(3-2*u);
+    const y0=gg.sy+gg.sh*p.o,y1=gg.ty+gg.th*p.o;const px=sx+(ex-sx)*u,py=y0+(y1-y0)*e;
+    x.beginPath();x.arc(px,py,1.7,0,Math.PI*2);x.fillStyle='rgba(255,255,255,'+(.85*Math.sin(Math.PI*u))+')';x.fill();return true});
+  requestAnimationFrame(drawFlow);
+}
+document.fonts.ready.then(()=>requestAnimationFrame(drawFlow));
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.to,fr=+(el.dataset.from||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';const t0=performance.now(),D=reduce?1:1600;
+  (function f(t){const k=Math.min(1,(t-t0)/D),v=Math.round(fr+(to-fr)*(1-Math.pow(1-k,4)));el.textContent=pre+v+suf;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.5});
+document.querySelectorAll('[data-to]').forEach(el=>cio.observe(el));
+})();
+</script>
+</body>
+</html>
