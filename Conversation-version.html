@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BMC, כיוון A: השיחה (מוקאפ) — עם ספירה איטית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#102A2B; --ink-2:#3D5556; --muted:#6B7F80;
+  --teal:#0E6B5C; --teal-d:#0A4F44; --mint:#E3F1EB; --wall:#EEF4F1;
+  --bubble:#FFFFFF; --mine:#D4F0E0; --sun:#F5C451; --line:#D5E2DD; --white:#fff;
+  --r-s:10px; --r-m:18px; --r-l:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:Rubik,system-ui,sans-serif;color:var(--ink);background:var(--white);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.mock{background:var(--ink);color:#cfe3dc;font-size:13px;text-align:center;padding:6px 12px}
+.mock a{color:#fff}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand b{font-size:26px;font-weight:800;letter-spacing:-.5px;color:var(--teal-d)}
+.brand span{font-size:14px;color:var(--muted)}
+nav.main{display:flex;gap:22px;font-size:15px;margin-inline-start:auto}
+nav.main a{text-decoration:none;color:var(--ink-2)}
+nav.main a:hover{color:var(--teal)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;font-size:13px}
+.lang button{border:0;background:none;padding:6px 11px;font:inherit;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:12px 22px;font:600 16px Rubik,sans-serif;cursor:pointer;text-decoration:none}
+.btn-wa{background:var(--teal);color:#fff}
+.btn-wa:hover{background:var(--teal-d)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.top .btn{padding:9px 18px;font-size:15px}
+@media (max-width:900px){nav.main{display:none}.top .wrap{gap:12px}.lang{margin-inline-start:auto}}
+
+/* hero */
+.hero{padding:64px 0 72px;background:linear-gradient(180deg,#fff 0,#fff 60%,var(--wall) 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-1.5px;margin:0 0 22px;font-weight:800}
+.hero h1 .l2{display:block;color:var(--teal)}
+.hero p.lede{font-size:20px;color:var(--ink-2);max-width:30em;margin:0 0 28px}
+.terms{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px;color:var(--ink-2)}
+.terms li{display:flex;gap:10px;align-items:center}
+.terms svg{flex:none}
+@media (max-width:900px){.hero{padding:36px 0 48px;background:linear-gradient(180deg,#fff 0,#fff 42%,var(--wall) 42%)}.hero .wrap{grid-template-columns:1fr;gap:32px}}
+
+/* chat */
+.chat{background:var(--wall);border-radius:var(--r-l);box-shadow:0 30px 60px -30px rgba(16,42,43,.45),0 0 0 1px rgba(16,42,43,.06);overflow:hidden;display:flex;flex-direction:column;height:560px;max-height:78vh}
+.chat-head{background:var(--teal-d);color:#fff;display:flex;align-items:center;gap:12px;padding:14px 18px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.chat-head b{display:block;font-weight:600}
+.chat-head small{opacity:.8;font-size:13px}
+.chat-body{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:8px;background-image:radial-gradient(rgba(14,107,92,.07) 1px,transparent 1px);background-size:18px 18px}
+.msg{max-width:84%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.45;animation:pop .25s ease-out}
+.msg.bot{background:var(--bubble);align-self:flex-start;border-start-start-radius:4px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg.me{background:var(--mine);align-self:flex-end;border-start-end-radius:4px}
+.msg.note{background:#FFF6DB;align-self:center;font-size:14px;text-align:center;max-width:92%}
+.msg strong{font-weight:700}
+.typing{display:inline-flex;gap:4px;padding:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.chat-foot{padding:12px 14px 14px;background:rgba(255,255,255,.7);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;min-height:64px;align-items:center}
+.qr{border:1.5px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:99px;padding:8px 15px;font:500 15px Rubik,sans-serif;cursor:pointer}
+.qr:hover{background:var(--mint)}
+.qr.solid{background:var(--teal);color:#fff}
+.range{flex:1 1 100%;display:grid;gap:6px}
+.range output{font-weight:700;font-size:20px;color:var(--teal-d)}
+.range input{width:100%;accent-color:var(--teal)}
+.wa-preview{background:#fff;border:1px dashed var(--teal);border-radius:12px;padding:10px 12px;font-size:14px;white-space:pre-line;color:var(--ink-2)}
+
+/* proof */
+.proof{background:var(--wall);padding:8px 0 64px}
+.proof .grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.proof .cell{padding:26px 4px 0}
+.proof .n{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
+.proof .t{color:var(--ink-2);font-size:15px;margin-top:8px}
+.banks{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--muted);font-size:15px;align-items:center}
+.banks b{color:var(--ink);font-weight:600;margin-inline-end:6px}
+.fine{font-size:13px;color:var(--muted)}
+@media (max-width:700px){.proof .grid{grid-template-columns:repeat(2,1fr)}.proof .n{font-size:36px}}
+
+section.band{padding:88px 0}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-1px;margin:0 0 14px;font-weight:800}
+.sub{color:var(--ink-2);font-size:19px;max-width:34em;margin:0 0 44px}
+
+/* steps as a thread */
+.thread{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding-top:26px;border-top:3px solid var(--ink)}
+.step:first-child{border-color:var(--teal)}
+.step .when{font-size:14px;color:var(--teal);font-weight:600}
+.step h3{font-size:22px;margin:6px 0 8px;line-height:1.2}
+.step p{margin:0;color:var(--ink-2);font-size:16px}
+.step ul{margin:12px 0 0;padding-inline-start:18px;color:var(--ink-2);font-size:15px}
+@media (max-width:900px){.thread{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.thread{grid-template-columns:1fr}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.svc a{padding:24px 22px;text-decoration:none;border-inline-start:1px solid var(--line);border-top:1px solid var(--line);margin:-1px 0 0 -1px;display:block;transition:background .15s}
+.svc a:hover{background:var(--mint)}
+.svc b{display:block;font-size:19px;margin-bottom:6px}
+.svc span{color:var(--ink-2);font-size:15px}
+@media (max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.svc{grid-template-columns:1fr}}
+
+/* cases */
+.cases{background:var(--ink);color:#E7F0EC}
+.cases h2{color:#fff}.cases .sub{color:#A9C2BA}
+.tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+.tabs button{background:transparent;border:1.5px solid #3C5A57;color:#cfe3dc;border-radius:99px;padding:9px 18px;font:500 16px Rubik,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.case{display:none;grid-template-columns:1fr 1fr 1fr;gap:36px}
+.case.on{display:grid}
+.case h3{font-size:15px;color:var(--sun);margin:0 0 8px;font-weight:600}
+.case p{margin:0;font-size:17px;color:#D6E5DF}
+.case .nums{display:grid;gap:14px}
+.case .nums div{border-bottom:1px solid #2E4B48;padding-bottom:10px}
+.case .nums small{display:block;color:#A9C2BA;font-size:14px}
+.case .nums strong{font-size:28px;color:#fff;font-weight:700}
+@media (max-width:800px){.case.on{grid-template-columns:1fr;gap:22px}}
+
+/* quotes */
+.quotes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.q{scroll-snap-align:start;background:var(--wall);border-radius:var(--r-m);padding:26px;margin:0}
+.q blockquote{margin:0 0 18px;font-size:18px;line-height:1.5}
+.q figcaption{color:var(--muted);font-size:14px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-size:19px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--teal)}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-2)}
+@media (max-width:800px){.faq{grid-template-columns:1fr;gap:12px}}
+
+/* contact */
+.contact{background:var(--mint)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+form.lead{background:#fff;border-radius:var(--r-l);padding:30px;display:grid;gap:14px;box-shadow:0 20px 40px -28px rgba(16,42,43,.4)}
+label{font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+input[type=text],input[type=tel]{font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+input:focus{border-color:var(--teal);outline:none}
+.done{display:none;text-align:center;padding:20px}
+form.lead.sent .field,form.lead.sent .btn,form.lead.sent .fine{display:none}
+form.lead.sent .done{display:block}
+.ways{display:grid;gap:14px;margin-top:26px}
+.ways a,.ways div{display:flex;justify-content:space-between;border-bottom:1px solid #C4DDD3;padding-bottom:12px;text-decoration:none;font-size:18px}
+.ways small{color:var(--ink-2);font-size:15px}
+@media (max-width:800px){.contact .wrap{grid-template-columns:1fr;gap:28px}}
+
+footer{background:var(--ink);color:#A9C2BA;padding:48px 0 100px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+footer b{color:#fff;display:block;margin-bottom:10px}
+footer a{display:block;text-decoration:none;margin-bottom:6px}
+footer a:hover{color:#fff}
+@media (max-width:800px){footer .wrap{grid-template-columns:1fr 1fr}}
+.dock{position:fixed;inset-inline:0;bottom:0;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:30}
+.dock a{flex:1;justify-content:center}
+@media (max-width:700px){.dock{display:flex}}
+</style>
+</head>
+<body>
+<div class="mock">מוקאפ לבחירה, כיוון A: "השיחה". לא אתר חי. <a href="index.html">לכל הכיוונים</a></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><b>BMC</b><span>יועצי משכנתאות, נתניה</span></a>
+    <nav class="main" aria-label="ראשי">
+      <a href="#services">שירותים</a><a href="#how">איך זה עובד</a><a href="#cases">מקרים</a><a href="#faq">שאלות</a><a href="#contact">צרו קשר</a>
+    </nav>
+    <div class="lang" role="group" aria-label="שפה"><button aria-pressed="true">HE</button><button aria-pressed="false" title="גרסה רוסית תיבנה אחרי הבחירה">RU</button></div>
+    <a class="btn btn-wa" href="#chat">וואטסאפ</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>תתחילו בשיחה.<span class="l2">לא בטופס.</span></h1>
+      <p class="lede">ספרו לנו בשתי לחיצות מה אתם מתכננים. יועץ משכנתאות ימשיך איתכם בוואטסאפ, בעברית או ברוסית, ויראה לכם כמה אפשר לחסוך.</p>
+      <ul class="terms">
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0E6B5C"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none"/></svg>פגישה ראשונה ובדיקה ללא עלות</li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0E6B5C"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none"/></svg>משלמים על בסיס הצלחה, רק אחרי אישור עקרוני</li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0E6B5C"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none"/></svg>עובדים מול כל הבנקים, מאז 2010</li>
+      </ul>
+    </div>
+
+    <div class="chat" id="chat" aria-label="שיחה עם BMC">
+      <div class="chat-head"><div class="av" aria-hidden="true">BMC</div><div><b>BMC יועצי משכנתאות</b><small>עונים בשעות הפעילות, א׳–ה׳ 9:00–17:00</small></div></div>
+      <div class="chat-body" id="log" aria-live="polite"></div>
+      <div class="chat-foot" id="foot"></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" aria-label="במספרים">
+  <div class="wrap">
+    <div class="grid">
+      <div class="cell"><div class="n" data-target="16" data-suffix="">16</div><div class="t">שנים מול הבנקים, מאז 2010</div></div>
+      <div class="cell"><div class="n" data-target="500" data-suffix="+">500+</div><div class="t">משכנתאות בשנה</div></div>
+      <div class="cell"><div class="n" data-target="6" data-suffix="" data-prefix="4–">4–6</div><div class="t">בנקים מתחרים על כל תיק, במקביל</div></div>
+      <div class="cell"><div class="n" data-target="98" data-suffix="%">98%</div><div class="t">מהלקוחות קיבלו מימון*</div></div>
+    </div>
+    <div class="banks"><b>עובדים מול</b>הפועלים<span>לאומי</span><span>מזרחי טפחות</span><span>דיסקונט</span><span>הבינלאומי</span><span>ירושלים</span><span>מרכנתיל</span><span>אוצר החייל</span><span>יהב</span><span>כלל</span><span>הראל</span></div>
+    <p class="fine">*לפי נתוני BMC. באתר האמיתי יופיעו הלוגואים הקיימים של הבנקים.</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>מה קורה אחרי ההודעה הראשונה</h2>
+    <p class="sub">אנחנו מטפלים בבנקים, בטפסים ובמשא ומתן. אתם מקבלים את ההחלטות.</p>
+    <div class="thread">
+      <div class="step"><div class="when">שלב 1, ללא עלות</div><h3>בודקים כמה אתם יכולים</h3><p>הכנסות, התחייבויות ותוכניות. כמה משכנתא נכון לקחת, ואיזה החזר נוח לכם.</p><ul><li>בדיקת דירוג האשראי</li><li>זיהוי מכשולים לפני הבנק</li></ul></div>
+      <div class="step"><div class="when">שלב 2, תכנון</div><h3>בונים לכם תמהיל</h3><p>משלבים את המסלולים כך שתשלמו כמה שפחות ריבית, עם החזר שנוח לכם.</p><ul><li>מה קורה להחזר אם הריבית עולה</li><li>תחזית ל־5 ול־10 שנים</li></ul></div>
+      <div class="step"><div class="when">שלב 3, משא ומתן</div><h3>הבנקים מתחרים עליכם</h3><p>מגישים ל־4 עד 6 בנקים במקביל ומשתמשים בהצעות כדי להשיג תנאים טובים יותר.</p><ul><li>משא ומתן על כל מסלול בנפרד</li></ul></div>
+      <div class="step"><div class="when">שלב 4, ליווי</div><h3>איתכם עד המפתח</h3><p>עד החתימה ועד שהכסף עובר למוכר. מסבירים כל מסמך לפני שחותמים.</p><ul><li>ליווי במעמד החתימה</li><li>מעקב אחרי העברת הכספים</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services" style="padding-top:0">
+  <div class="wrap">
+    <h2>מה אנחנו עושים</h2>
+    <p class="sub">שמונה מצבים שאנחנו מכירים מקרוב. בחרו את שלכם.</p>
+    <div class="svc">
+      <a href="#"><b>רכישת דירה</b><span>ליווי מלא מהבדיקה ועד המפתח</span></a>
+      <a href="#"><b>מחזור משכנתא</b><span>בודקים אם זה משתלם גם אחרי העמלות</span></a>
+      <a href="#"><b>איחוד הלוואות</b><span>החזר אחד במקום כמה יקרים</span></a>
+      <a href="#"><b>דירה בהנחה</b><span>מהזכאות ועד ההגרלה</span></a>
+      <a href="#"><b>עולים חדשים</b><span>100% אונליין, בלי להגיע לבנק</span></a>
+      <a href="#"><b>תושבי חוץ</b><span>מכל מקום בעולם, מרחוק</span></a>
+      <a href="#"><b>דירה שנייה</b><span>מימון לדירה להשקעה או לשדרוג</span></a>
+      <a href="#"><b>העברת כספים לישראל</b><span>הכסף מגיע בזמן לעסקה</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band cases" id="cases">
+  <div class="wrap">
+    <h2>3 משפחות, 3 פתרונות</h2>
+    <p class="sub">כל משפחה מגיעה עם מצב אחר. ככה עזרנו לשלוש מהן.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-case="0">דירה ראשונה</button>
+      <button role="tab" aria-selected="false" data-case="1">מחזור משכנתא</button>
+      <button role="tab" aria-selected="false" data-case="2">איחוד הלוואות</button>
+    </div>
+    <div class="case on" role="tabpanel">
+      <div><h3>המצב</h3><p>משפחה רצתה לקנות דירה ראשונה בנתניה ב־2.1 עד 2.3 מיליון ₪. חסרו להם כ־150,000 ₪ בהון העצמי.</p></div>
+      <div><h3>מה עשינו</h3><p>עוד לפני שבחרו דירה חישבנו כמה הם יכולים לקחת, מצאנו מימון משלים והכנו את התיק לבנק.</p></div>
+      <div class="nums"><div><small>שווי הדירה</small><strong>₪2,300,000</strong></div><div><small>מימון מרבי</small><strong>75%</strong></div><div><small>מימון נוסף</small><strong>₪150,000</strong></div></div>
+    </div>
+    <div class="case" role="tabpanel">
+      <div><h3>המצב</h3><p>בני זוג עם נכס בשווי כ־2.5 מיליון ₪ ויתרת משכנתא של 730,000 ₪ רצו לדעת אם הם משלמים יותר מדי.</p></div>
+      <div><h3>מה עשינו</h3><p>בדקנו את המשכנתא הקיימת, מצאנו מסלולים יקרים ובנינו חלופת מחזור שמורידה את סך הריבית העתידי.</p></div>
+      <div class="nums"><div><small>שווי הנכס</small><strong>≈ ₪2,500,000</strong></div><div><small>יתרת המשכנתא</small><strong>₪730,000</strong></div><div><small>חיסכון פוטנציאלי</small><strong>≈ ₪300,000</strong></div></div>
+    </div>
+    <div class="case" role="tabpanel">
+      <div><h3>המצב</h3><p>כמה הלוואות בבנק ומחוצה לו, מינוס גדול בעו״ש ומשכנתא קיימת. הנכס שווה כ־5 מיליון ₪.</p></div>
+      <div><h3>מה עשינו</h3><p>מיפינו את כל החובות ובנינו תוכנית: מחזור המשכנתא ומימון נוסף בשעבוד הנכס, במקום כמה החזרים יקרים.</p></div>
+      <div class="nums"><div><small>שווי הנכס</small><strong>≈ ₪5,000,000</strong></div><div><small>יתרת המשכנתא</small><strong>≈ ₪1,600,000</strong></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>מילים של לקוחות</h2>
+    <p class="sub">מתוך ההמלצות שבאתר היום. באתר החדש: ביקורות גוגל עם קישור למקור.</p>
+    <div class="quotes">
+      <figure class="q"><blockquote>«לא האמנתי שאפשר לחסוך כל כך הרבה במשכנתא קיימת.»</blockquote><figcaption>אירינה ק., תל אביב</figcaption></figure>
+      <figure class="q"><blockquote>«הכול הסתיים תוך שלושה שבועות. מסודר, בלי פגישות מיותרות ובלי בירוקרטיה.»</blockquote><figcaption>אלכסנדר מ., נתניה</figcaption></figure>
+      <figure class="q"><blockquote>«מיחזרנו את המשכנתא. ההחזר ירד ב־900 ₪ בחודש.»</blockquote><figcaption>רומן ב., ראשון לציון</figcaption></figure>
+      <figure class="q"><blockquote>«הסבירו הכול מא׳ ועד ת׳. לא היה רגע אחד לא ברור.»</blockquote><figcaption>מרינה ל., באר שבע</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div><h2>שאלות שעולות לפני כל משכנתא</h2><p class="sub">התשובות הקצרות. לתשובה למקרה שלכם, כתבו לנו.</p></div>
+    <div>
+      <details open><summary>כמה עולה השירות, ומתי משלמים?</summary><p>הפגישה הראשונה והבדיקה ללא עלות. על הליווי משלמים על בסיס הצלחה, רק אחרי שמתקבל אישור עקרוני מהבנק.</p></details>
+      <details><summary>למה לא ללכת ישר לבנק?</summary><p>הבנק מציע את המסלולים שלו, בתנאים שלו. אנחנו משווים בין כמה בנקים, בונים תמהיל שמתאים לכם ומנהלים משא ומתן.</p></details>
+      <details><summary>אתם עובדים עם עולים חדשים?</summary><p>כן, זו התמחות שלנו, גם ברוסית. לעולים יש זכויות במשכנתא שהבנקים לא תמיד מספרים עליהן.</p></details>
+      <details><summary>אפשר לעשות הכול מרחוק?</summary><p>כן, מכל מקום בעולם: טלפון, וואטסאפ ופגישות אונליין, ומסמכים בדיגיטל. מי שמעדיף, נפגש במשרד בנתניה.</p></details>
+      <details><summary>כמה זמן לוקח התהליך?</summary><p>תלוי במורכבות התיק ובזמני הטיפול של הבנקים. בפגישה הראשונה נסביר מה צפוי במקרה שלכם.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>מעדיפים שנחזור אליכם?</h2>
+      <p class="sub">השאירו שם וטלפון. יועץ יחזור אליכם בשעות הפעילות.</p>
+      <div class="ways">
+        <a href="#"><span>טלפון</span><small>03-330-2220</small></a>
+        <a href="#chat"><span>וואטסאפ</span><small>054-762-2447</small></a>
+        <div><span>משרד</span><small>גיבורי ישראל 7, כניסה D, נתניה</small></div>
+        <div><span>שעות</span><small>א׳–ה׳ 9:00–17:00, ו׳ 9:00–14:00</small></div>
+      </div>
+    </div>
+    <form class="lead" id="lead" novalidate>
+      <label class="field">השם שלכם<input type="text" name="name" autocomplete="name"></label>
+      <label class="field">טלפון (וואטסאפ)<input type="tel" name="phone" autocomplete="tel" required></label>
+      <button class="btn btn-wa" type="submit">בקשו שיחה ללא עלות</button>
+      <p class="fine">בשליחה אתם מאשרים את <a href="#">מדיניות הפרטיות</a>.</p>
+      <div class="done" role="status"><h3>הבקשה נשלחה</h3><p>יועץ יחזור אליכם בשעות הפעילות. (במוקאפ שום דבר לא נשלח.)</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>BMC יועצי משכנתאות</b>ליווי מול כל הבנקים מאז 2010, בעברית וברוסית.</div>
+    <div><b>שירותים</b><a href="#">רכישת דירה</a><a href="#">מחזור משכנתא</a><a href="#">עולים חדשים</a></div>
+    <div><b>מידע</b><a href="#">מרכז ידע</a><a href="#">מחשבונים</a><a href="#">אודות</a></div>
+    <div><b>משפטי</b><a href="#">מדיניות פרטיות</a><a href="#">תנאי שימוש</a><a href="#">הצהרת נגישות</a></div>
+  </div>
+</footer>
+<div class="dock"><a class="btn btn-ghost" href="#">התקשרו</a><a class="btn btn-wa" href="#chat">וואטסאפ</a></div>
+
+<script>
+(function(){
+  /* ===== slow count‑up for proof numbers ===== */
+  const numEls = document.querySelectorAll('.proof .n');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceMotion) {
+    numEls.forEach(el => {
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const prefix = el.dataset.prefix || '';
+      const duration = 2600; // slow, gentle count
+      const start = performance.now();
+      // start with 0 (or prefix + 0)
+      el.textContent = prefix + '0' + suffix;
+
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        // ease-out quadratic — smooth, not too fast at end
+        const eased = 1 - Math.pow(1 - progress, 2);
+        const current = Math.round(target * eased);
+
+        // special formatting: if suffix is '+' and target > 0 → add '+'
+        // (already handled by suffix)
+        el.textContent = prefix + current + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          // final value, just to be exact
+          el.textContent = prefix + target + suffix;
+        }
+      }
+
+      // small delay before counting so user notices it
+      setTimeout(() => {
+        requestAnimationFrame(update);
+      }, 300);
+    });
+  } else {
+    // reduced motion: just set to final values
+    numEls.forEach(el => {
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const prefix = el.dataset.prefix || '';
+      el.textContent = prefix + target + suffix;
+    });
+  }
+
+  /* ===== chat logic (unchanged) ===== */
+  const log=document.getElementById('log'), foot=document.getElementById('foot');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const state={};
+  const fmt=n=>'₪'+Math.round(n).toLocaleString('he-IL');
+  function add(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function bot(lines,then){
+    let i=0;
+    (function next(){
+      if(i>=lines.length){then&&then();return}
+      const t=add('bot','<span class="typing"><i></i><i></i><i></i></span>');
+      setTimeout(()=>{t.innerHTML=lines[i++];log.scrollTop=log.scrollHeight;next()},reduce?0:650);
+    })();
+  }
+  function choices(list){
+    foot.innerHTML='';
+    list.forEach(([label,fn,solid])=>{const b=document.createElement('button');b.className='qr'+(solid?' solid':'');b.textContent=label;b.onclick=()=>{add('me',label);foot.innerHTML='';fn()};foot.appendChild(b)});
+  }
+  function slider(label,min,max,step,val,done){
+    foot.innerHTML=`<div class="range"><label for="rng">${label}</label><output id="out">${fmt(val)}</output><input id="rng" type="range" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
+    const r=foot.querySelector('#rng'),o=foot.querySelector('#out');
+    r.oninput=()=>o.textContent=fmt(r.value);
+    const b=document.createElement('button');b.className='qr solid';b.textContent='זה בערך';
+    b.onclick=()=>{const v=+r.value;add('me',fmt(v)+' בחודש');foot.innerHTML='';done(v)};foot.appendChild(b);
+  }
+  const intents={
+    buy:{label:'קונים דירה',line:'מעולה. נבדוק כמה אתם יכולים לקחת עוד לפני שבוחרים דירה.'},
+    refi:{label:'מחזור משכנתא',line:'נבדוק אם המשכנתא הקיימת שלכם משתלמת, ואם מחזור יחסוך גם אחרי העמלות.'},
+    cons:{label:'איחוד הלוואות',line:'נמפה את כל ההלוואות ונראה אם החזר אחד יוצא זול יותר.'},
+    olim:{label:'עולים חדשים',line:'זו התמחות שלנו. אפשר לעשות הכול אונליין, בלי להגיע לבנק.'},
+    abroad:{label:'גרים בחו״ל',line:'אפשר לעבוד איתנו מכל מקום בעולם, בטלפון, בוואטסאפ ובפגישות אונליין.'}
+  };
+  function start(){
+    bot(['שלום, כאן BMC 👋','במה נוכל לעזור?'],()=>choices(Object.entries(intents).map(([k,v])=>[v.label,()=>{state.intent=k;lang()}])));
+  }
+  function lang(){
+    bot([intents[state.intent].line,'באיזו שפה נוח לכם להמשיך?'],()=>choices([['עברית',()=>{state.lang='עברית';branch()}],['Русский',()=>{state.lang='Русский';branch()}]]));
+  }
+  function branch(){
+    const k=state.intent;
+    if(k==='buy'||k==='olim'){
+      bot(['רוצים הערכה מהירה? מה ההכנסה החודשית נטו של משק הבית?'],()=>slider('הכנסה נטו בחודש',6000,60000,500,18000,inc=>{state.income=inc;
+        bot(['ויש החזרים קבועים קיימים? הלוואות, ליסינג וכדומה'],()=>slider('החזרים קיימים בחודש',0,15000,250,0,obl=>{state.obl=obl;
+          const cap=Math.max(0,inc*0.4-obl);state.cap=cap;
+          bot([`לפי הכלל שהבנקים בודקים, החזר של עד 40% מההכנסה נטו בניכוי התחייבויות, ההחזר החודשי יכול להגיע עד כ־<strong>${fmt(cap)}</strong>.`,'זו הערכה כללית בלבד, לא הצעה ולא אישור. את החישוב המדויק עושה יועץ.'],close);
+        }));
+      }));
+    } else if(k==='refi'){
+      bot(['מה יתרת המשכנתא בערך?'],()=>choices([['עד 500 אלף ₪',()=>{state.bal='עד 500 אלף ₪';close()}],['500 אלף עד מיליון',()=>{state.bal='500 אלף עד מיליון ₪';close()}],['מעל מיליון',()=>{state.bal='מעל מיליון ₪';close()}]]));
+    } else if(k==='cons'){
+      bot(['כמה הלוואות פתוחות יש לכם, כולל המשכנתא?'],()=>choices([['1–2',()=>{state.loans='1–2';close()}],['3–4',()=>{state.loans='3–4';close()}],['5 ומעלה',()=>{state.loans='5 ומעלה';close()}]]));
+    } else {
+      bot(['באיזו מדינה אתם גרים היום?'],()=>choices([['צרפת',()=>{state.country='צרפת';close()}],['ארה״ב',()=>{state.country='ארה״ב';close()}],['בריטניה',()=>{state.country='בריטניה';close()}],['אחרת',()=>{state.country='אחרת';close()}]]));
+    }
+  }
+  function summary(){
+    const s=['שלום BMC, אשמח לבדיקת משכנתא.','נושא: '+intents[state.intent].label,'שפה: '+state.lang];
+    if(state.income)s.push('הכנסה נטו: '+fmt(state.income)+', החזרים קיימים: '+fmt(state.obl));
+    if(state.bal)s.push('יתרת משכנתא: '+state.bal);
+    if(state.loans)s.push('הלוואות פתוחות: '+state.loans);
+    if(state.country)s.push('מדינה: '+state.country);
+    return s.join('\n');
+  }
+  function close(){
+    bot(['רוצים שיועץ ימשיך מכאן? הכנו לכם סיכום מוכן לשליחה.'],()=>choices([
+      ['המשיכו בוואטסאפ',()=>{add('bot','<div class="wa-preview">'+summary()+'</div>');add('note','במוקאפ זה לא נשלח. באתר האמיתי נפתח וואטסאפ עם הסיכום הזה, ויועץ ממשיך משם.');again()},true],
+      ['שיחזרו אליי',()=>{document.getElementById('contact').scrollIntoView();again()}]
+    ]));
+  }
+  function again(){choices([['להתחיל מחדש',()=>{log.innerHTML='';Object.keys(state).forEach(k=>delete state[k]);start()}]])}
+  start();
+
+  // cases tabs
+  const tabs=[...document.querySelectorAll('.tabs button')],panes=[...document.querySelectorAll('.case')];
+  tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));panes.forEach((p,i)=>p.classList.toggle('on',i==t.dataset.case))});
+  // form (mock)
+  document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.phone.value.trim()){f.phone.focus();f.phone.style.borderColor='#C2410C';return}f.classList.add('sent')});
+})();
+</script>
+</body>
+</html>
